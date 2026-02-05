@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moonun</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: white;
+            color: black;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .description {
+            font-size: 18px;
+            margin-bottom: 30px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .textbox {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid black;
+            font-family: Arial, sans-serif;
+            margin-bottom: 15px;
+        }
+        
+        .textbox:focus {
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .button {
+            padding: 10px 30px;
+            font-size: 16px;
+            background-color: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+        
+        .button:hover {
+            background-color: #333;
+        }
+        
+        .iframe-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+        }
+        
+        .iframe-container.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .iframe-header {
+            background-color: black;
+            color: white;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+        
+        .close-btn {
+            background-color: white;
+            color: black;
+            border: none;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+        }
+        
+        .close-btn:hover {
+            background-color: #ddd;
+        }
+        
+        #webframe {
+            flex: 1;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">moonun</div>
+        <div class="description" id="description"></div>
+        <input 
+            type="text" 
+            class="textbox" 
+            id="urlInput" 
+            placeholder="Paste a link here... (e.g., https://example.com)"
+        >
+        <button class="button" onclick="loadUrl()">Open Link</button>
+    </div>
+    
+    <div class="iframe-container" id="iframeContainer">
+        <div class="iframe-header">
+            <span id="currentUrl"></span>
+            <button class="close-btn" onclick="closeFrame()">Close</button>
+        </div>
+        <iframe id="webframe"></iframe>
+    </div>
+
+    <script>
+        const descriptions = [
+            "Fast, simple, and clean browsing experience",
+            "Browse the web without leaving our site",
+            "Seamless embedded web browsing at your fingertips",
+            "One window, endless possibilities",
+            "Your personal web portal",
+            "Browse anywhere, anytime, anywhere",
+            "Experience the web like never before",
+            "Simplicity meets functionality"
+        ];
+        
+        let currentIndex = 0;
+        
+        function changeDescription() {
+            const descElement = document.getElementById('description');
+            descElement.textContent = descriptions[currentIndex];
+            currentIndex = (currentIndex + 1) % descriptions.length;
+        }
+        
+        // Change description every 5 seconds
+        changeDescription(); // Show first one immediately
+        setInterval(changeDescription, 5000);
+        
+        function loadUrl() {
+            const urlInput = document.getElementById('urlInput').value.trim();
+            
+            if (!urlInput) {
+                alert('Please enter a URL');
+                return;
+            }
+            
+            let url = urlInput;
+            
+            // Add https:// if no protocol is specified
+            if (!url.match(/^https?:\/\//i)) {
+                url = 'https://' + url;
+            }
+            
+            const iframe = document.getElementById('webframe');
+            const iframeContainer = document.getElementById('iframeContainer');
+            const currentUrlDisplay = document.getElementById('currentUrl');
+            
+            iframe.src = url;
+            iframeContainer.classList.add('active');
+            currentUrlDisplay.textContent = url;
+        }
+        
+        function closeFrame() {
+            const iframeContainer = document.getElementById('iframeContainer');
+            iframeContainer.classList.remove('active');
+            document.getElementById('webframe').src = '';
+        }
+        
+        // Allow pressing Enter to load URL
+        document.getElementById('urlInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                loadUrl();
+            }
+        });
+    </script>
+</body>
+</html>
